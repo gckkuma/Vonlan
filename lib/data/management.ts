@@ -6,7 +6,7 @@ export interface ManagementMember {
 
 export const MANAGEMENT: ManagementMember[] = [
   { name: 'Lalith Adikari', designation: 'Chief Executive Officer' },
-  { name: 'Nalin Gilbert', designation: 'Deputy Chief Executive Officer' },
+  { name: 'Nalin Gilbert', designation: 'Chief Operating Officer' },
   { name: 'Sajithkumar Balachandran', designation: 'Deputy General Manager' },
   { name: 'Deshapriya Jayasooriya', designation: 'Assistant General Manager' },
   { name: 'Ashanjali Amarasinghe', designation: 'Assistant General Manager – Procurement' },

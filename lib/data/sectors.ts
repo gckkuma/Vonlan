@@ -44,12 +44,19 @@ export const SECTORS: Sector[] = [
       "Vonlan's deepest sector. Since 2008 we have delivered more than thirty water supply and sewerage contracts across Sri Lanka and the Maldives — from treatment plants and elevated towers to hundreds of kilometres of transmission and distribution mains — working directly for the National Water Supply & Drainage Board and international engineering firms.",
     scope: [
       'Water treatment plants, intakes & pump stations',
-      'Elevated towers & ground service reservoirs',
+      'Elevated water towers & ground service reservoirs',
       'Transmission & distribution mains — DI, HDPE, uPVC',
-      'Gravity sewerage & potable distribution networks',
-      'Desalinated potable water & sewage facilities (Maldives)',
+      'Sewerage networks & pumping stations',
+      'Wastewater & sewage treatment facilities',
+      'Desalination & potable water facilities',
+      'Rehabilitation, augmentation & pipe replacement',
+      'Design-build delivery of complete schemes',
     ],
-    metrics: ['33 completed contracts', 'Up to Rs 1.68 Bn single project', 'CIDA grade C1'],
+    metrics: [
+      'Treatment plants up to 18,000 m³/day',
+      '250 km distribution network in a single contract',
+      'Programmes funded by JICA, KfW & IFRC',
+    ],
     hasPhotos: false,
     metaTitle: 'Water Supply & Sewerage Construction',
     metaDescription:
@@ -66,12 +73,18 @@ export const SECTORS: Sector[] = [
     intro:
       'From expressway viaducts on the Outer Circular Highway to a current programme of KFAED-funded bridges with the Road Development Authority, Vonlan executes technically demanding road and bridge infrastructure alongside leading international and national contractors.',
     scope: [
-      'Expressway viaduct construction — RC & prestressed',
-      'Bridge construction & rehabilitation (RDA / KFAED)',
-      'Provincial road improvement & maintenance',
-      'Road drainage, earthworks & pavements',
+      'Expressways, highways & interchanges',
+      'Viaducts & flyovers — RC & prestressed',
+      'Bridge construction, widening & rehabilitation',
+      'Road rehabilitation, improvement & maintenance',
+      'Asphalt & concrete pavements',
+      'Earthworks, drainage, culverts & retaining structures',
     ],
-    metrics: ['Outer Circular Highway viaducts', '3 KFAED bridge contracts active', 'CIDA grade C3'],
+    metrics: [
+      'Expressway viaducts on the Outer Circular Highway',
+      'KFAED-funded bridges for the Road Development Authority',
+      'Joint-venture delivery with national contractors',
+    ],
     hasPhotos: false,
     metaTitle: 'Highway & Bridge Construction',
     metaDescription:
@@ -88,12 +101,18 @@ export const SECTORS: Sector[] = [
     intro:
       'Vonlan delivers civil and structural works for power generation — from the 300 MW Yugadanavi and 350 MW Sobhadanavi LNG combined-cycle plants at Kerawalapitiya to grid substations and hill-country mini-hydropower. We bring power-grade precision and deep engineering expertise.',
     scope: [
-      'Civil & structural works for thermal / LNG plants',
-      'Powerhouse & channel works for mini-hydropower',
-      'Grid substation civil infrastructure',
+      'Civil & structural works for thermal, gas & LNG power plants',
       'Turbine, cooling-tower & control-building foundations',
+      'Hydropower — weirs, headworks, penstocks & powerhouses',
+      'Grid substation & switchyard civil works',
+      'Civil works for renewable energy projects',
+      'Associated buildings, roads & site infrastructure',
     ],
-    metrics: ['Sobhadanavi 350 MW LNG', 'Yugadanavi 300 MW CCPP', '9 completed contracts'],
+    metrics: [
+      'Civil works on both Kerawalapitiya combined-cycle plants',
+      'Design-build hydropower, including weir & powerhouse works',
+      '132 kV grid substation for the Ceylon Electricity Board',
+    ],
     hasPhotos: true,
     metaTitle: 'Power Plant & Hydropower Civil Works',
     metaDescription:
@@ -110,13 +129,20 @@ export const SECTORS: Sector[] = [
     intro:
       'Our fastest-growing sector and a showcase of finish quality — luxury Maldivian resorts (Alila, Ritz-Carlton, OZO), the R. Premadasa International Cricket Stadium, the Galadari ballroom, Ladies’ College, Cargills’ distribution and retail developments, and BIA airport lounges. Individual contracts reach Rs 800 million.',
     scope: [
-      'Luxury hospitality & resort construction (Maldives)',
-      'Institutional, educational & sports facilities',
-      'Commercial, retail & distribution developments',
-      'Aviation lounges & interiors',
-      'In-house design-build capability',
+      'Hotels, resorts & hospitality',
+      'Commercial offices, retail & mixed-use developments',
+      'Industrial, warehousing & distribution facilities',
+      'Institutional, educational & healthcare buildings',
+      'Sports & recreational facilities',
+      'Residential & apartment buildings',
+      'Refurbishment, fit-out & interiors',
+      'In-house design-build & green building delivery',
     ],
-    metrics: ['24 projects', 'Up to Rs 804 M (Alila Maldives)', 'CIDA grade C1'],
+    metrics: [
+      'Galadari ballroom refurbished in just 45 days',
+      'Luxury resorts built on remote Maldivian islands',
+      'Five-level retail & cinema complex — Cargills Square',
+    ],
     hasPhotos: true,
     metaTitle: 'Building Construction',
     metaDescription:
@@ -129,19 +155,26 @@ export const SECTORS: Sector[] = [
     icon: 'sprout',
     grade: null,
     count: 'Capability',
-    tagline: 'Channels, reservoirs & rural water infrastructure.',
+    tagline: 'Channels, reservoirs & water infrastructure.',
     intro:
-      "Vonlan's irrigation capability supports Sri Lanka's agricultural communities through channel construction, reservoir civil works and rural water distribution — applying the same engineering rigour brought to every Vonlan sector.",
+      "Vonlan's irrigation capability supports Sri Lanka's agricultural communities through channel construction, reservoir civil works and water distribution — applying the same engineering rigour brought to every Vonlan sector.",
     scope: [
-      'Irrigation channel construction & rehabilitation',
-      'Reservoir & bund civil works',
+      'Irrigation channels & canals — construction & rehabilitation',
+      'Reservoirs, tanks & bund works',
+      'Weirs, anicuts & headworks',
+      'Intakes, sluices & regulating structures',
       'Water distribution networks',
+      'Drainage & flood-control works',
     ],
-    metrics: ['Established capability', 'Water infrastructure'],
+    metrics: [
+      'Works on the Uma Oya Multi-Purpose Development Project',
+      'Weir, intake & channel experience from hydropower projects',
+      'Large-diameter pipelines — DI, HDPE & uPVC',
+    ],
     hasPhotos: false,
-    metaTitle: 'Irrigation & Rural Water Infrastructure',
+    metaTitle: 'Irrigation & Water Infrastructure',
     metaDescription:
-      'Irrigation channel construction, reservoir works and rural water distribution across Sri Lanka. Vonlan Constructions infrastructure.',
+      'Irrigation channel construction, reservoir works and water distribution across Sri Lanka. Vonlan Constructions infrastructure.',
   },
   {
     slug: 'sea-airport',
@@ -154,11 +187,16 @@ export const SECTORS: Sector[] = [
     intro:
       'Vonlan extends to aviation and port infrastructure — delivering refurbished international lounges at Bandaranaike International Airport for Airport & Aviation Services, and drawing on established relationships with global contractors for specialist port works.',
     scope: [
-      'Airport terminal lounges & interiors (BIA)',
-      'Aviation ground & civil infrastructure',
+      'Passenger terminal buildings, lounges & interiors',
+      'Airside & landside civil infrastructure',
       'Port & harbour civil works',
+      'Jetties, quays & marine structures',
+      'Ancillary buildings & support facilities',
     ],
-    metrics: ['BIA Araliya & Lotus lounges', 'Civil Aviation Authority', 'International partners'],
+    metrics: [
+      'Araliya Lounge, BIA — refurbished in just 5 months',
+      'Lotus Lounge, BIA — completed in 2025',
+    ],
     hasPhotos: false,
     metaTitle: 'Seaport & Airport Infrastructure',
     metaDescription:

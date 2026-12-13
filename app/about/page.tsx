@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import Image from '@/components/Img';
 import Link from 'next/link';
-import { Quote, ArrowRight, Building2, Check } from 'lucide-react';
+import { Quote, ArrowRight, Building2 } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 import ManagementTeam from '@/components/ManagementTeam';
 import StorySlider from '@/components/StorySlider';
-import StrengthDiagram from '@/components/StrengthDiagram';
-import Timeline from '@/components/Timeline';
-import { ABOUT, TIMELINE, VISION, MISSION } from '@/lib/data/about';
+import { ABOUT, VISION, MISSION } from '@/lib/data/about';
 import { LEADERS } from '@/lib/data/leadership';
 import { META_DESCRIPTIONS, SITE, CIDA_GRADES } from '@/lib/data/site';
 
@@ -22,8 +20,8 @@ export const metadata: Metadata = {
 
 const statements = LEADERS.filter((l) => l.statement);
 
-// Highest-value milestone projects, shown as a slideshow in the "Our story" card.
-const MILESTONES = [
+// Highest-value projects, shown as a slideshow in the "Our story" card.
+const FEATURED_PROJECTS = [
   { src: '/images/work/live-polonnaruwa-wsp.jpg', value: 'Rs 1.68 Bn', name: 'Polonnaruwa Water Supply Project' },
   { src: '/images/work/och-viaduct2.jpg', value: 'Rs 1.06 Bn', name: 'Outer Circular Highway — Viaduct 2' },
   { src: '/images/work/alila-villa-dusk.jpg', value: 'Rs 804 M', name: 'Alila Kothaifaru, Maldives' },
@@ -61,7 +59,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-brand-forest">
-              <StorySlider slides={MILESTONES} />
+              <StorySlider slides={FEATURED_PROJECTS} />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-forestDeep/80 via-brand-forestDeep/10 to-transparent" aria-hidden />
               <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl bg-brand-forest/95 px-5 py-4 text-white shadow-xl backdrop-blur-sm">
                 <Building2 className="h-8 w-8 shrink-0 text-brand-green" aria-hidden />
@@ -136,37 +134,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our strength */}
-      <section className="section overflow-hidden bg-white">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Our strength" title="A complete construction ecosystem" />
-            <p className="mt-6 text-lg leading-relaxed text-brand-muted">
-              Vonlan draws on a full network of specialist companies — giving every project deep,
-              end-to-end capability and resources at scale, from first design to final handover.
-            </p>
-            <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-              {[
-                'Design & planning',
-                'Piling & foundations',
-                'Ready-mix concrete',
-                'Structural steel & aluminium',
-                'MEP engineering',
-                'Overseas construction',
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-sm font-medium text-brand-dark">
-                  <Check className="h-4 w-4 shrink-0 text-brand-green" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-7">
-            <StrengthDiagram />
-          </div>
-        </div>
-      </section>
-
       {/* Vision & Mission */}
       <section className="section bg-brand-forest text-white">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -195,14 +162,6 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="section">
-        <div className="container-x">
-          <SectionHeading eyebrow="Milestones" title="Eighteen years of delivery" />
-          <Timeline items={TIMELINE} />
         </div>
       </section>
     </>

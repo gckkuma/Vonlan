@@ -1,5 +1,5 @@
 /**
- * About-page content: company story, timeline, vision and mission.
+ * About-page content: company story, vision and mission.
  * Sourced from the Vonlan Website Content Pack (June 2025).
  */
 
@@ -11,22 +11,6 @@ export const ABOUT = {
     "Vonlan holds CIDA's C1 grade in both Water Supply and Building Construction, and C3 in Roads, Highways and Bridges. Guided by a leadership team driving sustainability, green building and build-operate-transfer projects, quality and safety are embedded in every project we deliver.",
   ],
 } as const;
-
-export interface TimelineItem {
-  year: string;
-  milestone: string;
-}
-
-export const TIMELINE: TimelineItem[] = [
-  { year: '2007', milestone: 'Vonlan Constructions (Pvt) Ltd founded' },
-  { year: '2009–2011', milestone: 'First major water-supply contracts — Pottuvil, Negombo, and the award-winning Ampara scheme (Rs 757M)' },
-  { year: '2012', milestone: 'Polonnaruwa Water Supply Project completed (Rs 1,683M) — JV with Hyundai Engineering' },
-  { year: '2015', milestone: 'National Award for Construction Performance — Ampara Water Supply Project' },
-  { year: '2015–2016', milestone: 'Diversification into building construction' },
-  { year: '2019–2021', milestone: 'CIDA upgrade to C1; landmark builds — Premadasa Stadium, Red Cross HQ, Maldives resorts (Alila, Ritz-Carlton, OZO)' },
-  { year: '2023', milestone: 'Cargills Distribution Centre & Cargills Square; Battaramulla NWSDB office — value-engineered delivery' },
-  { year: '2025', milestone: 'Sobhadanavi 350 MW LNG power station completed; BIA Lotus Lounge; Medirigiriya Phase III' },
-];
 
 export const VISION = 'To be the passionate leader in infrastructure construction in the region.';
 

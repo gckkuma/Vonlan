@@ -4,7 +4,6 @@ import { ArrowRight, BadgeCheck, Leaf, ShieldCheck } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionHeading from '@/components/SectionHeading';
 import AwardsSlider from '@/components/AwardsSlider';
-import CertificateGallery from '@/components/CertificateGallery';
 import CountUp from '@/components/CountUp';
 import Reveal from '@/components/Reveal';
 import { AWARDS } from '@/lib/data/credentials';
@@ -16,15 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/credentials' },
   openGraph: { title: `Credentials · ${SITE.shortName}`, description: META_DESCRIPTIONS.credentials, url: `${SITE.url}/credentials` },
 };
-
-const CERTIFICATES = [
-  { src: 'national-award-2015', label: 'National Award for Construction Performance 2015 — CIDA' },
-  { src: 'national-award-2020-2021', label: 'National Awards for Construction 2020/2021 — CIDA' },
-  { src: 'nbea-2014', label: 'National Business Excellence Award 2014 — Runner-Up' },
-  { src: 'iso-9001', label: 'ISO 9001:2015 — Quality Management' },
-  { src: 'iso-14001', label: 'ISO 14001:2004 — Environmental Management' },
-  { src: 'ohsas-18001', label: 'OHSAS 18001:2007 — Occupational Health & Safety' },
-];
 
 const CRED_STATS = [
   { value: 18, suffix: '+', label: 'Years of operation', sub: 'Since 2007' },
@@ -105,18 +95,6 @@ export default function CredentialsPage() {
         <div className="container-x">
           <SectionHeading eyebrow="Awards" title="Recognised at national level" />
           <AwardsSlider awards={AWARDS} />
-        </div>
-      </section>
-
-      {/* Certificates — original documents */}
-      <section className="section bg-white">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Certificates"
-            title="The official documents"
-            description="Our accreditations and awards, as issued. Click any certificate to view it full size."
-          />
-          <CertificateGallery items={CERTIFICATES} />
         </div>
       </section>
 

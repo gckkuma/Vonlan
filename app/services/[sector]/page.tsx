@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowRight, Check, BadgeCheck } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionHeading from '@/components/SectionHeading';
 import ProjectCard from '@/components/ProjectCard';
@@ -111,11 +111,6 @@ export default function ServicePage({ params }: { params: { sector: string } }) 
                     </li>
                   ))}
                 </ul>
-                {sector.grade && (
-                  <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-green/15 px-4 py-2 text-sm font-semibold text-brand-green">
-                    <BadgeCheck className="h-4 w-4" aria-hidden /> {sector.grade}
-                  </p>
-                )}
               </div>
             </div>
           </div>

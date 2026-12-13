@@ -13,7 +13,7 @@ export interface Leader {
 
 export const LEADERS: Leader[] = [
   {
-    name: 'Eng. Rohana Wannigama',
+    name: 'Mr. Rohana Wannigama',
     role: 'Chairman',
     qualifications: 'B.Sc. Eng (Hons), M.Eng, C.Eng, MIE(SL), MSSE(SL), MIE Aust.',
     photo: 'wannigama-v3',
@@ -35,7 +35,7 @@ export const LEADERS: Leader[] = [
       'We are diversifying into renewable energy, modular construction, green building and build-operate-transfer projects — building not only structures, but a legacy of environmental responsibility and long-term growth.',
   },
   {
-    name: 'Eng. Maj. Ranjith Gunatilleke',
+    name: 'Mr. Ranjith Gunatilleke',
     role: 'Director',
     qualifications: 'B.Sc. Eng, C.Eng, MICE(Lond), MIE(SL), MSSE(SL)',
     photo: 'gunatilleke-v3',
@@ -47,7 +47,7 @@ export const LEADERS: Leader[] = [
     photo: 'sriyantha-v3',
   },
   {
-    name: 'Eng. Ruwan Liyanage',
+    name: 'Mr. Ruwan Liyanage',
     role: 'Director',
     qualifications: 'B.Sc. Eng, C.Eng, FIE(SL), MBA, M.Sc. Eng, M.Sc. (UNESCO-IHE)',
     photo: 'liyanage-v3',
