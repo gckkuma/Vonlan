@@ -11,7 +11,7 @@ import { SITE } from '@/lib/data/site';
 export const metadata: Metadata = {
   title: 'Commitments',
   description:
-    'Vonlan’s commitments — safety excellence, staff development, ISO 9001 quality assurance, ISO 14001 environmental responsibility, and corporate social responsibility.',
+    'Vonlan’s commitments — safety excellence, staff development, quality assurance, environmental responsibility, and corporate social responsibility.',
   alternates: { canonical: '/commitments' },
   openGraph: { title: `Commitments · ${SITE.shortName}`, url: `${SITE.url}/commitments` },
 };
@@ -21,7 +21,7 @@ const COMMITMENTS = [
     icon: ShieldCheck,
     title: 'Safety First',
     body: 'Ensuring safety in every aspect of our projects is paramount. From comprehensive risk assessments to meticulous planning and execution, we prioritise the well-being of our team members, clients and the communities in which we operate — fostering a culture of safety excellence at every stage, from inception to completion.',
-    points: ['OHSAS 18001:2007 certified', 'Project-wide risk assessment', 'Method statements for every work package'],
+    points: ['A culture of safety excellence', 'Project-wide risk assessment', 'Method statements for every work package'],
   },
   {
     icon: GraduationCap,
@@ -39,7 +39,7 @@ const COMMITMENTS = [
     icon: Leaf,
     title: POLICIES.environmental.title,
     body: POLICIES.environmental.body[0],
-    points: ['3R concept — Reduce, Reuse, Recycle', 'ISO 14001 certified since 2013', 'Consistent standards across all sites'],
+    points: ['3R concept — Reduce, Reuse, Recycle', 'Responsible use of natural resources', 'Consistent standards across all sites'],
   },
 ];
 

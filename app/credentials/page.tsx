@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, Leaf, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionHeading from '@/components/SectionHeading';
 import AwardsSlider from '@/components/AwardsSlider';
@@ -19,14 +19,7 @@ export const metadata: Metadata = {
 const CRED_STATS = [
   { value: 18, suffix: '+', label: 'Years of operation', sub: 'Since 2007' },
   { value: 3, suffix: '', label: 'Awards & honours', sub: 'National recognition' },
-  { value: 3, suffix: '', label: 'Management systems', sub: 'ISO 9001 · 14001 · OHSAS' },
   { value: 4, suffix: '', label: 'CIDA-graded sectors', sub: 'C1 & C3' },
-];
-
-const ISO_CERTS = [
-  { code: 'ISO 9001:2015', name: 'Quality Management System', scope: 'Construction & maintenance of civil engineering infrastructure — water, roads, power & buildings.', since: 'Certified since 2017', icon: BadgeCheck },
-  { code: 'ISO 14001:2004', name: 'Environmental Management System', scope: 'All project and operational activities, with the 3R concept applied across every site.', since: 'Implemented 2013', icon: Leaf },
-  { code: 'OHSAS 18001:2007', name: 'Occupational Health & Safety', scope: 'Water Supply & Drainage and Road & Highway projects.', since: 'Active', icon: ShieldCheck },
 ];
 
 export default function CredentialsPage() {
@@ -34,15 +27,15 @@ export default function CredentialsPage() {
     <>
       <PageHeader
         eyebrow="Credentials"
-        title="Certified, awarded and accredited"
-        intro="CIDA C1 graded, ISO 9001 / 14001 and OHSAS 18001 certified, and recognised at national level for construction performance."
+        title="Awarded and accredited"
+        intro="CIDA C1 graded and recognised at national level for construction performance."
         image="/images/hero/sobhadanavi.jpg"
         imagePosition="center 55%"
       />
 
       {/* Credentials at a glance */}
       <section className="border-b border-brand-stone bg-white">
-        <div className="container-x grid grid-cols-2 gap-6 py-10 sm:py-12 lg:grid-cols-4">
+        <div className="container-x grid grid-cols-3 gap-6 py-10 sm:py-12">
           {CRED_STATS.map((s) => (
             <div key={s.label} className="text-center">
               <CountUp value={s.value} suffix={s.suffix} className="font-display text-3xl font-bold text-brand-green sm:text-4xl" />
@@ -68,28 +61,6 @@ export default function CredentialsPage() {
         </div>
       </section>
 
-      {/* ISO certifications */}
-      <section className="section bg-white">
-        <div className="container-x">
-          <SectionHeading eyebrow="Management systems" title="ISO & OHSAS certified" />
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {ISO_CERTS.map((c, i) => (
-              <Reveal key={c.code} delay={i * 0.08}>
-                <div className="flex h-full flex-col rounded-3xl border border-brand-stone bg-brand-offwhite p-8">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-greenLight text-brand-green">
-                    <c.icon className="h-6 w-6" aria-hidden />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-brand-dark">{c.code}</h3>
-                  <p className="text-sm font-semibold text-brand-green">{c.name}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">{c.scope}</p>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-brand-muted">{c.since}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Awards */}
       <section className="section">
         <div className="container-x">
@@ -101,7 +72,7 @@ export default function CredentialsPage() {
       {/* CTA */}
       <section className="bg-brand-forest text-white">
         <div className="container-x flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="max-w-xl text-2xl font-bold sm:text-3xl">Build with a certified, award-winning team</h2>
+          <h2 className="max-w-xl text-2xl font-bold sm:text-3xl">Build with an award-winning team</h2>
           <Link href="/contact" className="btn-green">
             Get in touch <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>

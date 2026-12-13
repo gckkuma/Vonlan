@@ -13,10 +13,10 @@ import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 
 const CERTS = [
-  { code: 'ISO 9001:2015', name: 'Quality Management System', meta: 'Certified since 2017', icon: BadgeCheck },
-  { code: 'ISO 14001:2004', name: 'Environmental Management', meta: 'Implemented 2013', icon: Leaf },
-  { code: 'OHSAS 18001:2007', name: 'Occupational Health & Safety', meta: 'Active', icon: ShieldCheck },
+  { code: 'CIDA Excellence Award', name: 'National Construction Excellence Awards', meta: 'Aditya Ayurveda Hospital', icon: Medal },
   { code: 'NBEA 2014', name: 'Business Excellence — Runner-up', meta: 'Construction Sector', icon: Medal },
+  { code: 'CIDA C1', name: 'Water Supply & Building Construction', meta: 'Highest national grade', icon: BadgeCheck },
+  { code: 'CIDA C3', name: 'Roads, Highways & Bridges', meta: 'National grading', icon: BadgeCheck },
 ];
 
 const PILLARS = [
@@ -38,8 +38,8 @@ export default function AwardsSection() {
           dark
           align="center"
           eyebrow="Recognition"
-          title="Award-winning. Fully certified."
-          description="Recognised at national level for construction performance, and certified for quality, safety and environmental responsibility."
+          title="Award-winning. Nationally graded."
+          description="Recognised at national level for construction performance, and graded by CIDA across four construction sectors."
           className="mx-auto"
         />
 
@@ -69,7 +69,7 @@ export default function AwardsSection() {
             </div>
           </Reveal>
 
-          {/* Certification cards */}
+          {/* Award & grading cards */}
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             {CERTS.map((c, i) => (
               <Reveal key={c.code} delay={i * 0.06} className="h-full">

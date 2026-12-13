@@ -65,7 +65,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Awards & certifications */}
+      {/* Awards & CIDA grading */}
       <AwardsSection />
 
       {/* CIDA accreditation bar */}

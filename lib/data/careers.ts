@@ -10,7 +10,7 @@ export const CAREERS = {
   why: [
     'Work on large-scale, nationally significant projects across 6 sectors',
     "One of Sri Lanka's growing construction organisations",
-    'ISO-certified quality and safety systems on every project',
+    'Structured quality and safety systems on every project',
     'Training and career development opportunities',
     'A team that values precision, integrity, and doing the job right',
   ],

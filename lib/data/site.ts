@@ -89,9 +89,8 @@ export const CIDA_GRADES = [
 ] as const;
 
 /**
- * Certifications. CIDA grades are confirmed in the 2025 profile.
- * ISO 9001 / 14001 / OHSAS held historically but not restated in the 2025
- * profile — kept here as `unconfirmed` pending client confirmation.
+ * CIDA grades, confirmed in the 2025 profile. ISO / OHSAS certificates are
+ * deliberately not shown anywhere on the site (management committee decision).
  */
 export const CERTIFICATIONS = [
   { code: 'CIDA C1', name: 'Water Supply & Sewerage', note: 'Highest national grade', confirmed: true },

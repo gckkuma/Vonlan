@@ -1,6 +1,6 @@
 /**
  * Credentials-page content: awards and CSR.
- * (Certifications and quality/environmental policy live in site.ts and about.ts.)
+ * (CIDA grades live in site.ts; quality/environmental policy in about.ts.)
  * Sourced from the Vonlan Website Content Pack (June 2025).
  */
 
@@ -69,7 +69,7 @@ export const CSR = {
     {
       icon: 'Leaf',
       title: 'Environment & responsibility',
-      body: 'Building responsibly — ISO 14001-aligned environmental management, careful stewardship of natural resources, and minimising our footprint on every site.',
+      body: 'Building responsibly — structured environmental management, careful stewardship of natural resources, and minimising our footprint on every site.',
     },
     {
       icon: 'Landmark',

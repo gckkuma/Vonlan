@@ -25,7 +25,7 @@ export const MISSION: string[] = [
 export const POLICIES = {
   quality: {
     title: 'Quality Assurance',
-    body: 'As an ISO 9001:2015 certified company, Vonlan employees are trained in quality management principles and apply them on every project we deliver.',
+    body: 'Vonlan employees are trained in quality management principles and apply them on every project we deliver.',
     points: [
       'Execution of Project Information System — structured project documentation from award to handover',
       'Preparation of Method Statements — detailed construction methodology for every work package',
@@ -37,7 +37,7 @@ export const POLICIES = {
     title: 'Environmental Commitment',
     body: [
       'Vonlan is highly committed to protecting the environment during construction and operational works. We practise the 3R concept — Reduce, Reuse, Recycle — across all our projects, workshops, stores and offices.',
-      'To strengthen this commitment further, Vonlan has successfully implemented an Environmental Management System certified to ISO 14001 since 2013, maintaining consistent environmental protection standards across the organisation and all active sites.',
+      'To strengthen this commitment further, Vonlan maintains an Environmental Management System, upholding consistent environmental protection standards across the organisation and all active sites.',
     ],
   },
 } as const;
