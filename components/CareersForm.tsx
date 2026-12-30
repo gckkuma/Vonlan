@@ -4,41 +4,26 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useState } from 'react';
+import type React from 'react';
 import { Send, CheckCircle2, Loader2, Upload } from 'lucide-react';
-import { Field, inputClass } from './FormBits';
+import { Field, Honeypot, honeypotValue, inputClass, SendError } from './FormBits';
+import { CAREERS_EMAIL } from '@/lib/data/site';
+import { careersSchema, CV_TYPES, cvExtension, MAX_CV_BYTES, wordCount } from '@/lib/forms';
 import { ROLE_OPTIONS } from '@/lib/data/careers';
 
-const MAX_CV_BYTES = 5 * 1024 * 1024; // 5MB
-const ACCEPTED = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-
-const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
-
-const schema = z.object({
-  name: z.string().min(2, 'Please enter your full name'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z.string().optional(),
-  position: z.string().min(1, 'Please select a position'),
-  experience: z.coerce
-    .number({ invalid_type_error: 'Enter your years of experience' })
-    .int('Use a whole number')
-    .min(0, 'Cannot be negative')
-    .max(60, 'Please check this value'),
-  employer: z.string().optional(),
-  message: z
-    .string()
-    .optional()
-    .refine((v) => !v || wordCount(v) <= 300, 'Message must be 300 words or fewer'),
+const schema = careersSchema.extend({
   cv: z
     .any()
     .refine((files: FileList) => files?.length === 1, 'Please attach your CV')
-    .refine((files: FileList) => !files?.[0] || files[0].size <= MAX_CV_BYTES, 'File must be 5MB or smaller')
-    .refine((files: FileList) => !files?.[0] || ACCEPTED.includes(files[0].type), 'CV must be a PDF or DOCX'),
+    .refine((files: FileList) => !files?.[0] || files[0].size <= MAX_CV_BYTES, 'File must be 4MB or smaller')
+    .refine((files: FileList) => !files?.[0] || cvExtension(files[0].name) in CV_TYPES, 'CV must be a PDF or DOCX'),
 });
 
 type FormValues = z.infer<typeof schema>;
 
 export default function CareersForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const {
     register,
@@ -52,10 +37,23 @@ export default function CareersForm() {
   const cvFiles = watch('cv') as FileList | undefined;
   const cvName = cvFiles?.[0]?.name;
 
-  const onSubmit = async (_data: FormValues) => {
-    await new Promise((r) => setTimeout(r, 700));
-    setSubmitted(true);
-    reset();
+  const onSubmit = async (data: FormValues, event?: React.BaseSyntheticEvent) => {
+    const body = new FormData();
+    body.set('website', honeypotValue(event?.target));
+    Object.entries(data).forEach(([key, value]) => {
+      if (key !== 'cv' && value !== undefined) body.set(key, String(value));
+    });
+    body.set('cv', data.cv[0]);
+    setFailed(false);
+    try {
+      const res = await fetch('/api/careers', { method: 'POST', body });
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error('Not sent');
+      setSubmitted(true);
+      reset();
+    } catch {
+      setFailed(true);
+    }
   };
 
   if (submitted) {
@@ -134,7 +132,7 @@ export default function CareersForm() {
           htmlFor="j-cv"
           required
           error={errors.cv?.message as string | undefined}
-          hint="PDF or DOCX, max 5MB"
+          hint="PDF or DOCX, max 4MB"
         >
           <label
             htmlFor="j-cv"
@@ -152,6 +150,9 @@ export default function CareersForm() {
           />
         </Field>
       </div>
+
+      <Honeypot />
+      {failed && <SendError email={CAREERS_EMAIL} />}
 
       <button type="submit" disabled={isSubmitting} className="btn-green mt-6 w-full sm:w-auto">
         {isSubmitting ? (

@@ -2,41 +2,20 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import type { z } from 'zod';
 import { useState } from 'react';
-import { Send, CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
-import { Field, inputClass } from './FormBits';
-import { useRecaptcha } from '@/lib/useRecaptcha';
+import type React from 'react';
+import { Send, CheckCircle2, Loader2 } from 'lucide-react';
+import { Field, Honeypot, honeypotValue, inputClass, SendError } from './FormBits';
+import { CONTACT } from '@/lib/data/site';
+import { contactSchema, PROJECT_TYPES, wordCount } from '@/lib/forms';
 
-const PROJECT_TYPES = [
-  'Water Supply',
-  'Highways',
-  'Power',
-  'Buildings',
-  'Irrigation',
-  'Sea & Airport',
-  'Other',
-] as const;
-
-const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
-
-const schema = z.object({
-  name: z.string().min(2, 'Please enter your full name'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z.string().optional(),
-  projectType: z.enum(PROJECT_TYPES, { errorMap: () => ({ message: 'Please select a project type' }) }),
-  message: z
-    .string()
-    .min(10, 'Please tell us a little about your project')
-    .refine((v) => wordCount(v) <= 500, 'Message must be 500 words or fewer'),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = z.infer<typeof contactSchema>;
 
 /** Variant controls the styling for light (contact page) vs dark (homepage) surfaces. */
 export default function ContactForm({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   const [submitted, setSubmitted] = useState(false);
-  const recaptcha = useRecaptcha();
+  const [failed, setFailed] = useState(false);
 
   const {
     register,
@@ -44,18 +23,27 @@ export default function ContactForm({ variant = 'light' }: { variant?: 'light' |
     reset,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  } = useForm<FormValues>({ resolver: zodResolver(contactSchema) });
 
   const message = watch('message') ?? '';
   const dark = variant === 'dark';
 
-  const onSubmit = async (_data: FormValues) => {
-    // Obtain a reCAPTCHA v3 token where configured (placeholder-safe).
-    await recaptcha.execute('contact_form');
-    // No backend in this build — simulate a network round-trip.
-    await new Promise((r) => setTimeout(r, 700));
-    setSubmitted(true);
-    reset();
+  const onSubmit = async (data: FormValues, event?: React.BaseSyntheticEvent) => {
+    const website = honeypotValue(event?.target);
+    setFailed(false);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, website }),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error('Not sent');
+      setSubmitted(true);
+      reset();
+    } catch {
+      setFailed(true);
+    }
   };
 
   if (submitted) {
@@ -128,15 +116,10 @@ export default function ContactForm({ variant = 'light' }: { variant?: 'light' |
         </Field>
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p
-          className={`flex items-center gap-1.5 text-xs ${
-            variant === 'dark' ? 'text-white/50' : 'text-brand-muted'
-          }`}
-        >
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-          Protected by reCAPTCHA v3
-        </p>
+      <Honeypot />
+      {failed && <SendError email={CONTACT.email} dark={dark} />}
+
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
         <button type="submit" disabled={isSubmitting} className="btn-green w-full sm:w-auto">
           {isSubmitting ? (
             <>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CONTACT } from '@/lib/data/site';
 
 /** Shared field shell: label, required marker, error text. */
 export function Field({
@@ -42,3 +43,28 @@ export function Field({
 
 export const inputClass =
   'w-full rounded-lg border border-brand-stone bg-white px-3.5 py-2.5 text-sm text-brand-dark placeholder:text-brand-muted/60 transition-colors focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20';
+
+/** Hidden from people; bots that fill it in are rejected by the API routes. */
+export function Honeypot() {
+  return (
+    <div className="hidden" aria-hidden>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
+    </div>
+  );
+}
+
+/** Reads the honeypot from the submitted form element. */
+export const honeypotValue = (form: EventTarget | null | undefined) =>
+  form instanceof HTMLFormElement ? String(new FormData(form).get('website') ?? '') : '';
+
+/** Shown when a submission could not be emailed, with other ways to get in touch. */
+export function SendError({ email, dark }: { email: string; dark?: boolean }) {
+  const phone = CONTACT.phones[0];
+  return (
+    <p role="alert" className={`mt-5 text-sm font-medium ${dark ? 'text-red-300' : 'text-red-600'}`}>
+      Sorry, this could not be sent. Please try again, call{' '}
+      <a className="underline" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a> or email{' '}
+      <a className="underline" href={`mailto:${email}`}>{email}</a>.
+    </p>
+  );
+}

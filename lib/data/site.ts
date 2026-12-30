@@ -34,6 +34,9 @@ export const CONTACT = {
   vatRegistration: '114604429 7000',
 } as const;
 
+/** Where job applications from the careers form are sent. */
+export const CAREERS_EMAIL = 'hr@vonlan.lk';
+
 export const DIVISIONS = [
   { division: 'Contracts & Marketing', emailUser: 'contracts', emailDomain: 'vonlan.lk' },
   { division: 'Project Execution & Control', emailUser: 'projects', emailDomain: 'vonlan.lk' },
