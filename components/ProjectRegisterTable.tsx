@@ -4,31 +4,31 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { StatusBadge } from './Badges';
-import { PROJECTS, matchesQuery } from '@/lib/data/projects';
+import { matchesQuery, type Project } from '@/lib/data/projects';
 import { SECTOR_MAP, type SectorSlug } from '@/lib/data/sectors';
 
-const ORDER: SectorSlug[] = ['water-supply', 'buildings', 'power-energy', 'highways-bridges'];
+const ORDER: SectorSlug[] = ['water-supply', 'buildings', 'power-energy', 'highways-bridges', 'irrigation', 'sea-airport'];
 
 function fmtBn(v: number) {
   return v >= 1e9 ? `Rs ${(v / 1e9).toFixed(2)} Bn` : `Rs ${Math.round(v / 1e6)} M`;
 }
 
 /** Complete project register, grouped by sector — kept in sync with the ?filter= used by the card showcase. */
-export default function ProjectRegisterTable() {
+export default function ProjectRegisterTable({ projects }: { projects: Project[] }) {
   const searchParams = useSearchParams();
   const filter = searchParams.get('filter') ?? 'all';
   const q = searchParams.get('q') ?? '';
 
   const groups = useMemo(() => {
     return ORDER.map((slug) => {
-      let rows = PROJECTS.filter((p) => p.sector === slug);
+      let rows = projects.filter((p) => p.sector === slug);
       if (filter === 'international') rows = rows.filter((p) => p.overseas);
       else if (filter !== 'all') rows = slug === filter ? rows : [];
       if (q.trim()) rows = rows.filter((p) => matchesQuery(p, q));
       rows = [...rows].sort((a, b) => (b.valueLKR ?? 0) - (a.valueLKR ?? 0));
       return { slug, rows, value: rows.reduce((s, p) => s + (p.valueLKR ?? 0), 0) };
     }).filter((g) => g.rows.length > 0);
-  }, [filter, q]);
+  }, [projects, filter, q]);
 
   const total = groups.reduce((s, g) => s + g.rows.length, 0);
   const narrowed = filter !== 'all' || Boolean(q.trim());
@@ -56,7 +56,7 @@ export default function ProjectRegisterTable() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-brand-green pb-3">
                   <h3 className="text-lg font-bold text-brand-dark">{sector.name}</h3>
                   <span className="font-mono text-xs uppercase tracking-wider text-brand-muted">
-                    {rows.length} {rows.length === 1 ? 'project' : 'projects'} · {fmtBn(value)}
+                    {rows.length} {rows.length === 1 ? 'project' : 'projects'}{value > 0 && ` · ${fmtBn(value)}`}
                   </span>
                 </div>
 

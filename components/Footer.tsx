@@ -10,6 +10,7 @@ const COMPANY = [
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/projects' },
   { label: 'Credentials', href: '/credentials' },
+  { label: 'News', href: '/news' },
   { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ];

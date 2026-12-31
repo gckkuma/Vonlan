@@ -8,12 +8,17 @@ import AwardsSection from '@/components/AwardsSection';
 import ClientLogoWall from '@/components/ClientLogoWall';
 import ContactForm from '@/components/ContactForm';
 import SectionHeading from '@/components/SectionHeading';
+import NewsCard from '@/components/NewsCard';
 import Reveal from '@/components/Reveal';
+import { getNews } from '@/lib/cms';
 import { SECTORS } from '@/lib/data/sectors';
 import { getFeaturedWork } from '@/lib/data/work';
 import { CIDA_GRADES, CONTACT } from '@/lib/data/site';
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const news = await getNews(3);
   const works = getFeaturedWork();
 
   return (
@@ -85,6 +90,26 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      {/* Latest news — only once something has been posted */}
+      {news.length > 0 && (
+        <section className="section">
+          <div className="container-x">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeading eyebrow="News" title="Latest from Vonlan" />
+              <Link href="/news" className="btn-outline">
+                All news
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {news.map((post) => (
+                <NewsCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Clients */}
       <ClientLogoWall />

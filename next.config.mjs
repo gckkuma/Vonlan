@@ -1,3 +1,5 @@
+import { withPayload } from '@payloadcms/next/withPayload';
+
 /** Pages of the old PHP site and where their content lives now. */
 const OLD_PAGES = {
   '/index.php': '/',
@@ -28,16 +30,7 @@ const OLD_PAGES = {
   '/human-resources.php': '/careers',
 };
 
-/**
- * Next.js configuration for Vonlan Constructions.
- *
- * Note: the brief specified `next.config.ts`, but TypeScript config files are
- * only read by Next.js 15+. This project targets Next.js 14 (App Router), which
- * loads `next.config.mjs`. The behaviour requested — the /achivements -> /credentials
- * 301 redirect — is implemented below and is fully functional.
- *
- * @type {import('next').NextConfig}
- */
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -48,6 +41,9 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     // Optimised images are keyed by their params — cache them hard.
     minimumCacheTTL: 2678400, // 31 days
+    qualities: [62, 70],
+    // Photos uploaded in the admin panel.
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
@@ -68,4 +64,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig);

@@ -7,7 +7,8 @@ import ServiceCard from '@/components/ServiceCard';
 import BlueprintStats from '@/components/BlueprintStats';
 import Reveal from '@/components/Reveal';
 import { SECTORS, SECTOR_MAP, type SectorSlug } from '@/lib/data/sectors';
-import { PROJECTS, PORTFOLIO_VALUE, SECTOR_TOTALS } from '@/lib/data/projects';
+import { getAllProjects } from '@/lib/cms';
+import { PORTFOLIO_VALUE, sectorTotals } from '@/lib/data/projects';
 import { SITE } from '@/lib/data/site';
 
 export const metadata: Metadata = {
@@ -20,11 +21,15 @@ export const metadata: Metadata = {
 
 const BAR_ORDER: SectorSlug[] = ['water-supply', 'buildings', 'highways-bridges', 'power-energy'];
 
-export default function ServicesIndexPage() {
+export const revalidate = 3600;
+
+export default async function ServicesIndexPage() {
+  const projects = await getAllProjects();
+  const totals = sectorTotals(projects);
   const bars = BAR_ORDER.map((s) => ({
     label: SECTOR_MAP[s].shortName,
-    value: (SECTOR_TOTALS[s]?.value ?? 0) / 1e9,
-    count: SECTOR_TOTALS[s]?.count ?? 0,
+    value: (totals[s]?.value ?? 0) / 1e9,
+    count: totals[s]?.count ?? 0,
   }));
 
   return (
@@ -48,7 +53,7 @@ export default function ServicesIndexPage() {
             description="Seventy-plus projects across six sectors — measured and mapped."
           />
           <div className="mt-10">
-            <BlueprintStats projects={PROJECTS.length} valueBn={PORTFOLIO_VALUE / 1e9} sectors={6} years={18} bars={bars} />
+            <BlueprintStats projects={projects.length} valueBn={PORTFOLIO_VALUE / 1e9} sectors={6} years={18} bars={bars} />
           </div>
         </div>
       </section>

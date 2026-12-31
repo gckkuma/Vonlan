@@ -7,7 +7,8 @@ import BlueprintStats from '@/components/BlueprintStats';
 import ProjectRegisterTable from '@/components/ProjectRegisterTable';
 import SectionHeading from '@/components/SectionHeading';
 import { META_DESCRIPTIONS, SITE } from '@/lib/data/site';
-import { PROJECTS, PORTFOLIO_VALUE, SECTOR_TOTALS } from '@/lib/data/projects';
+import { getAllProjects } from '@/lib/cms';
+import { PORTFOLIO_VALUE, sectorTotals } from '@/lib/data/projects';
 import { SECTOR_MAP, type SectorSlug } from '@/lib/data/sectors';
 
 export const metadata: Metadata = {
@@ -35,13 +36,17 @@ const HERO_PHOTOS = [
   'live-negombo-wtp',
 ];
 
-export default function ProjectsPage() {
-  const total = PROJECTS.length;
+export const revalidate = 3600;
+
+export default async function ProjectsPage() {
+  const projects = await getAllProjects();
+  const totals = sectorTotals(projects);
+  const total = projects.length;
   const valueBn = (PORTFOLIO_VALUE / 1e9).toFixed(1);
   const bars = BAR_ORDER.map((s) => ({
     label: SECTOR_MAP[s].shortName,
-    value: (SECTOR_TOTALS[s]?.value ?? 0) / 1e9,
-    count: SECTOR_TOTALS[s]?.count ?? 0,
+    value: (totals[s]?.value ?? 0) / 1e9,
+    count: totals[s]?.count ?? 0,
   }));
 
   return (
@@ -81,7 +86,7 @@ export default function ProjectsPage() {
           />
           <div className="mt-10">
             <Suspense fallback={<div className="py-20 text-center text-brand-muted">Loading projects…</div>}>
-              <ProjectsExplorer />
+              <ProjectsExplorer projects={projects} />
             </Suspense>
           </div>
         </div>
@@ -97,7 +102,7 @@ export default function ProjectsPage() {
           />
           <div className="mt-10">
             <Suspense fallback={<div className="py-10 text-center text-brand-muted">Loading register…</div>}>
-              <ProjectRegisterTable />
+              <ProjectRegisterTable projects={projects} />
             </Suspense>
           </div>
         </div>

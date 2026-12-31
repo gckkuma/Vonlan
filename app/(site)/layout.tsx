@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, Sora } from 'next/font/google';
-import './globals.css';
+import '../globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ScrollProgress from '@/components/ScrollProgress';

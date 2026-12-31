@@ -24,8 +24,10 @@ export function generateStaticParams() {
   return SECTORS.map((s) => ({ sector: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: { sector: string } }): Metadata {
-  const s = getSector(params.sector);
+type Props = { params: Promise<{ sector: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const s = getSector((await params).sector);
   if (!s) return { title: 'Services' };
   return {
     title: s.metaTitle,
@@ -35,8 +37,8 @@ export function generateMetadata({ params }: { params: { sector: string } }): Me
   };
 }
 
-export default function ServicePage({ params }: { params: { sector: string } }) {
-  const sector = getSector(params.sector);
+export default async function ServicePage({ params }: Props) {
+  const sector = getSector((await params).sector);
   if (!sector) notFound();
 
   const projects = getProjectsBySector(sector.slug).slice(0, 3);

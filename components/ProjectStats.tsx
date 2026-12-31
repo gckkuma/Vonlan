@@ -82,6 +82,7 @@ function Tile({ value, label }: { value: string; label: string }) {
 
 export default function ProjectStats({
   valueLKR,
+  hideValue = false,
   sectorMax,
   sectorShort,
   year,
@@ -89,6 +90,8 @@ export default function ProjectStats({
   capacity,
 }: {
   valueLKR: number | null;
+  /** Leave out the contract value entirely (projects from the admin panel have none). */
+  hideValue?: boolean;
   sectorMax: number;
   sectorShort: string;
   year: string;
@@ -97,7 +100,7 @@ export default function ProjectStats({
 }) {
   return (
     <div className="relative mx-auto max-w-3xl">
-      {valueLKR ? (
+      {hideValue ? null : valueLKR ? (
         <>
           <AnimatedValue valueLKR={valueLKR} />
           <ValueBar valueLKR={valueLKR} sectorMax={sectorMax} sectorShort={sectorShort} />

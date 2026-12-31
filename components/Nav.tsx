@@ -39,7 +39,7 @@ export default function Nav() {
       }`}
     >
       <nav className="container-x flex h-[68px] items-center justify-between gap-6 sm:h-[76px]">
-        <Logo variant="dark" height={40} className="logo-glow" />
+        <Logo variant="dark" height={40} className="logo-glow shrink-0" />
 
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) =>
@@ -48,7 +48,7 @@ export default function Nav() {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 xl:px-4 text-sm font-medium transition-colors ${
                     isActive(link.href) ? 'text-brand-green' : 'text-white/75 hover:text-white'
                   }`}
                 >
@@ -78,7 +78,7 @@ export default function Nav() {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-full px-2.5 py-2 text-sm xl:px-4 font-medium transition-colors ${
                     isActive(link.href) ? 'text-brand-green' : 'text-white/75 hover:text-white'
                   }`}
                 >
@@ -90,7 +90,7 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="btn-green hidden sm:inline-flex">
+          <Link href="/contact" className="btn-green hidden whitespace-nowrap sm:inline-flex">
             Contact us
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>

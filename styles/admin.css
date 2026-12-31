@@ -1,0 +1,47 @@
+/* Vonlan brand theming for the Payload admin. */
+:root {
+  /* Map Payload's "success" accent family to Vonlan green. */
+  --color-success-50: #e8f5ec;
+  --color-success-100: #c7e7d1;
+  --color-success-150: #a9d9b6;
+  --color-success-250: #74bd8b;
+  --color-success-500: #2a9341;
+  --color-success-600: #23823a;
+  --color-success-750: #1e6e30;
+  --color-success-850: #16551f;
+
+  --theme-success-50: #e8f5ec;
+  --theme-success-100: #c7e7d1;
+  --theme-success-500: #2a9341;
+  --theme-success-600: #1e6e30;
+}
+
+/* Primary buttons → Vonlan green. */
+.btn--style-primary {
+  --color: #fff;
+  background-color: #2a9341;
+  border-color: #2a9341;
+}
+.btn--style-primary:not(:disabled):hover {
+  background-color: #1e6e30;
+  border-color: #1e6e30;
+}
+
+/* Links and active nav accents. */
+a:not(.btn) {
+  color: #1e6e30;
+}
+.nav__link.active,
+.nav__link--active {
+  color: #2a9341;
+}
+
+/* Focus rings in the brand colour. */
+:where(input, textarea, select, button):focus-visible {
+  outline-color: #2a9341;
+}
+
+/* No reset emails are sent: another member of staff sets a new password instead. */
+a[href$='/admin/forgot'] {
+  display: none;
+}

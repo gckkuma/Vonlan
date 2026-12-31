@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import ProjectCard from './ProjectCard';
-import { PROJECTS, hasImage, matchesQuery } from '@/lib/data/projects';
+import { hasImage, matchesQuery, type Project } from '@/lib/data/projects';
 
 const FILTERS: { label: string; value: string }[] = [
   { label: 'All work', value: 'all' },
@@ -13,6 +13,8 @@ const FILTERS: { label: string; value: string }[] = [
   { label: 'Water Supply', value: 'water-supply' },
   { label: 'Roads & Bridges', value: 'highways-bridges' },
   { label: 'Power & Energy', value: 'power-energy' },
+  { label: 'Irrigation', value: 'irrigation' },
+  { label: 'Seaports & Airports', value: 'sea-airport' },
   { label: 'International', value: 'international' },
 ];
 
@@ -20,18 +22,21 @@ const PAGE_SIZE = 12;
 
 // Latest projects first (newest completion year), then photographed, then value —
 // so the most recent work leads while the top cards still show photos.
-const yearOf = (p: (typeof PROJECTS)[number]) => {
+const yearOf = (p: Project) => {
   const years = String(p.year ?? '').match(/\d{4}/g);
   return years ? Math.max(...years.map(Number)) : 0;
 };
 // Only photographed projects appear as cards; photo-less ones stay in the register
 // and reappear here automatically once a photo is added.
-const ORDERED = PROJECTS.filter(hasImage).sort((a, b) => {
-  if (yearOf(b) !== yearOf(a)) return yearOf(b) - yearOf(a);
-  return (b.valueLKR ?? 0) - (a.valueLKR ?? 0);
-});
+const inOrder = (projects: Project[]) =>
+  projects.filter(hasImage).sort((a, b) => yearOf(b) - yearOf(a) || (b.valueLKR ?? 0) - (a.valueLKR ?? 0));
 
-export default function ProjectsExplorer() {
+export default function ProjectsExplorer({ projects }: { projects: Project[] }) {
+  const ordered = useMemo(() => inOrder(projects), [projects]);
+  // Sectors without a project (irrigation and airports, for now) get no button.
+  const filters = FILTERS.filter(
+    ({ value }) => value === 'all' || value === 'international' || ordered.some((p) => p.sector === value),
+  );
   const router = useRouter();
   const searchParams = useSearchParams();
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -69,11 +74,11 @@ export default function ProjectsExplorer() {
 
   const filtered = useMemo(
     () =>
-      ORDERED.filter((p) => {
+      ordered.filter((p) => {
         const sectorOk = filter === 'all' || (filter === 'international' ? p.overseas : p.sector === filter);
         return sectorOk && matchesQuery(p, query);
       }),
-    [filter, query],
+    [ordered, filter, query],
   );
 
   const shown = filtered.slice(0, visible);
@@ -103,7 +108,7 @@ export default function ProjectsExplorer() {
       </div>
 
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto border-b border-brand-stone px-1 pb-6">
-        {FILTERS.map((pill) => {
+        {filters.map((pill) => {
           const active = filter === pill.value;
           return (
             <button

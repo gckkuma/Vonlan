@@ -21,6 +21,8 @@ export interface Project {
   overseas: boolean;
   capacity: string;
   description: string;
+  /** Set only for projects added in the admin panel; the first photo is the main one. */
+  photos?: string[];
 }
 
 export const PROJECTS = raw as Project[];
@@ -107,6 +109,7 @@ export function projectImages(p: Project): string[] {
   return [];
 }
 export function projectImage(p: Project): string | null {
+  if (p.photos) return p.photos[0] ?? null;
   const f = projectImages(p)[0];
   return f ? `/images/work/${f}.jpg` : null;
 }
@@ -123,13 +126,11 @@ const HERO_RULES: { test: RegExp; file: string }[] = [
 ];
 /** Returns a dedicated composed hero image for a project, if one exists. */
 export function projectHero(p: Project): string | null {
+  if (p.photos) return projectImage(p);
   for (const r of HERO_RULES) if (r.test.test(p.name)) return `/images/hero/${r.file}.jpg`;
   return projectImage(p);
 }
 
-export function getProject(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
-}
 /** First project whose name or client matches a keyword — used to link client logos. */
 export function findProject(keyword: string): Project | undefined {
   const kw = keyword.toLowerCase();
@@ -162,7 +163,7 @@ export function getRelatedProjects(slug: string, sector: SectorSlug, count = 3):
 export const PORTFOLIO_VALUE = PROJECTS.reduce((s, p) => s + (p.valueLKR ?? 0), 0);
 
 /** Per-sector totals (project count + listed value) for portfolio graphs. */
-export const SECTOR_TOTALS: Record<SectorSlug, { count: number; value: number }> = PROJECTS.reduce(
+export const sectorTotals = (projects: Project[]) => projects.reduce(
   (acc, p) => {
     const t = (acc[p.sector] ??= { count: 0, value: 0 });
     t.count += 1;
@@ -213,6 +214,7 @@ function galleryKey(p: Project): string | null {
 
 /** All available images for a project: its full folder gallery, else its work image(s). */
 export function projectGallery(p: Project): string[] {
+  if (p.photos) return p.photos;
   const key = galleryKey(p);
   if (key && GALLERY_COUNTS[key]) {
     return Array.from({ length: GALLERY_COUNTS[key] }, (_, i) => `/images/gallery/${key}/${i + 1}.jpg`);

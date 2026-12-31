@@ -35,3 +35,6 @@ _*.txt
 
 # extracted source-asset library (kept locally, not in repo)
 content/2025-profile/
+
+# photos uploaded while testing the admin panel locally
+/media/

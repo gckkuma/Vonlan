@@ -3,7 +3,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import type React from 'react';
 import { Send, CheckCircle2, Loader2, Upload } from 'lucide-react';
 import { Field, Honeypot, honeypotValue, inputClass, SendError } from './FormBits';
@@ -21,7 +22,9 @@ const schema = careersSchema.extend({
 
 type FormValues = z.infer<typeof schema>;
 
-export default function CareersForm() {
+export default function CareersForm({ vacancies }: { vacancies: string[] }) {
+  const positions = [...new Set([...vacancies, ...ROLE_OPTIONS])];
+  const requested = useSearchParams().get('position');
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -29,9 +32,15 @@ export default function CareersForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
+
+  // The Apply button on a vacancy selects that job here.
+  useEffect(() => {
+    if (requested && vacancies.includes(requested)) setValue('position', requested, { shouldValidate: true });
+  }, [requested, vacancies, setValue]);
 
   const message = watch('message') ?? '';
   const cvFiles = watch('cv') as FileList | undefined;
@@ -93,7 +102,7 @@ export default function CareersForm() {
             <option value="" disabled>
               Select a role
             </option>
-            {ROLE_OPTIONS.map((r) => (
+            {positions.map((r) => (
               <option key={r} value={r}>
                 {r}
               </option>

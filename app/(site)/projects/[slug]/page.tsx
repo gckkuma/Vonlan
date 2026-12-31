@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from '@/components/Img';
 import { ArrowLeft, ArrowRight, Building2, MapPin, Globe } from 'lucide-react';
 import ProjectStats from '@/components/ProjectStats';
 import CraneMotif from '@/components/CraneMotif';
+import Paragraphs from '@/components/Paragraphs';
 import SectionHeading from '@/components/SectionHeading';
 import SectorIcon from '@/components/SectorIcon';
 import { StatusBadge, SectorBadge } from '@/components/Badges';
+import { getAllProjects } from '@/lib/cms';
 import {
-  PROJECTS,
-  getProject,
   projectHero,
   projectGallery,
   capacityStats,
@@ -19,12 +20,18 @@ import {
 import { SECTOR_MAP } from '@/lib/data/sectors';
 import { SITE } from '@/lib/data/site';
 
-export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+export const revalidate = 3600;
+
+type Props = { params: Promise<{ slug: string }> };
+
+const getProject = cache(async (slug: string) => (await getAllProjects()).find((p) => p.slug === slug));
+
+export async function generateStaticParams() {
+  return (await getAllProjects()).map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getProject(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = await getProject((await params).slug);
   if (!p) return { title: 'Project' };
   const desc = (p.description || `${p.name} — ${p.client}. ${p.value ?? ''} ${p.status}.`).slice(0, 160);
   return {
@@ -35,8 +42,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ProjectDetail({ params }: { params: { slug: string } }) {
-  const project = getProject(params.slug);
+export default async function ProjectDetail({ params }: Props) {
+  const project = await getProject((await params).slug);
   if (!project) notFound();
 
   const sector = SECTOR_MAP[project.sector];
@@ -110,6 +117,7 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
           <div className="mt-12">
             <ProjectStats
               valueLKR={project.valueLKR}
+              hideValue={Boolean(project.photos)}
               sectorMax={SECTOR_MAX[project.sector] ?? project.valueLKR ?? 1}
               sectorShort={sector.shortName}
               year={project.year}
@@ -132,7 +140,7 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
               <div>
                 <SectionHeading eyebrow="Overview" title="About this project" />
                 {project.description && (
-                  <p className="mt-6 text-lg leading-relaxed text-brand-muted">{project.description}</p>
+                  <Paragraphs text={project.description} className="mt-6 text-lg leading-relaxed text-brand-muted" />
                 )}
                 <dl className="mt-8 border-t border-brand-stone text-sm">
                   <DetailRow label="Client" value={project.client} />
@@ -149,7 +157,7 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
           <section className="section">
             <div className="container-x max-w-3xl">
               <h2 className="text-2xl font-bold text-brand-dark">Overview</h2>
-              <p className="mt-4 text-lg leading-relaxed text-brand-muted">{project.description}</p>
+              <Paragraphs text={project.description} className="mt-4 text-lg leading-relaxed text-brand-muted" />
             </div>
           </section>
         )

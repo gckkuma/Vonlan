@@ -1,13 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/data/site';
 import { SECTORS } from '@/lib/data/sectors';
-import { PROJECTS } from '@/lib/data/projects';
+import { getAllProjects, getNews } from '@/lib/cms';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [projects, news] = await Promise.all([getAllProjects(), getNews()]);
   const now = new Date();
   const base = SITE.url;
 
-  const staticRoutes = ['', '/about', '/services', '/projects', '/clients', '/commitments', '/credentials', '/careers', '/contact'].map(
+  const staticRoutes = ['', '/about', '/services', '/projects', '/clients', '/commitments', '/credentials', '/news', '/careers', '/contact'].map(
     (path) => ({
       url: `${base}${path}`,
       lastModified: now,
@@ -23,12 +26,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const projectRoutes = PROJECTS.map((p) => ({
+  const projectRoutes = projects.map((p) => ({
     url: `${base}/projects/${p.slug}`,
     lastModified: now,
     changeFrequency: 'yearly' as const,
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...sectorRoutes, ...projectRoutes];
+  const newsRoutes = news.map((post) => ({
+    url: `${base}/news/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'yearly' as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...sectorRoutes, ...projectRoutes, ...newsRoutes];
 }
