@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export const PROJECT_TYPES = [
   'Water Supply',
-  'Highways',
+  'Roads & Bridges',
   'Power',
   'Buildings',
   'Irrigation',

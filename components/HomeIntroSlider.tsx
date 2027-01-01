@@ -16,7 +16,7 @@ const SLIDES = [
 /**
  * Auto-rotating imagery for the home "Who we are" section. Each photo is shown
  * uncropped (object-contain) over a blurred copy of itself, so mixed aspect
- * ratios fill the frame cleanly without letterbox gaps. Keeps the 18+ yrs badge.
+ * ratios fill the frame cleanly without letterbox gaps. Keeps the 20 yrs badge.
  */
 export default function HomeIntroSlider() {
   const [i, setI] = useState(0);
@@ -91,7 +91,7 @@ export default function HomeIntroSlider() {
       <div className="absolute -right-4 -top-6 hidden items-center gap-3 rounded-2xl bg-brand-forest px-5 py-4 text-white shadow-xl md:flex">
         <Building2 className="h-7 w-7 text-brand-green" aria-hidden />
         <div>
-          <div className="text-2xl font-bold leading-none">18+ yrs</div>
+          <div className="text-2xl font-bold leading-none">20 yrs</div>
           <div className="mt-1 text-xs uppercase tracking-wider text-white/60">Since 2007</div>
         </div>
       </div>

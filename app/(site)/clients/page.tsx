@@ -30,7 +30,7 @@ const CLIENT_LOGOS: { slug: string; name: string; dark?: boolean; kw?: string; c
   { slug: 'alila', name: 'Alila Kothaifaru Maldives', kw: 'alila', caption: 'Alila Kothaifaru, Maldives' },
   { slug: 'hilton', name: 'Hilton Colombo' },
   { slug: 'galadari', name: 'Galadari Hotels', kw: 'galadari', caption: 'Galadari Hotel Ballroom' },
-  { slug: 'uga', name: 'Uga Escapes' },
+  { slug: 'uga', name: 'Uga Escapes', kw: 'sutherland', caption: 'Sutherland Estate Hotel' },
   { slug: 'cargills', name: 'Cargills (Ceylon) PLC', kw: 'distribution cent', caption: 'Cargills Distribution Centre' },
   { slug: 'toyota', name: 'Toyota Lanka', kw: 'toyota', caption: 'Toyota Lanka facilities' },
   { slug: 'vogue', name: 'Vogue Jewellers', kw: 'vogue', caption: 'Vogue Jewellers' },

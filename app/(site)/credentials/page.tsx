@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const CRED_STATS = [
-  { value: 18, suffix: '+', label: 'Years of operation', sub: 'Since 2007' },
+  { value: 20, suffix: '', label: 'Years of operation', sub: 'Since 2007' },
   { value: 3, suffix: '', label: 'Awards & honours', sub: 'National recognition' },
   { value: 4, suffix: '', label: 'CIDA-graded sectors', sub: 'C1 & C3' },
 ];

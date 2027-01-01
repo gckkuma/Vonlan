@@ -1,6 +1,6 @@
 /**
  * Current leadership per the 2025 Company Profile.
- * Photos supplied for all except the COO. (The pre-2025 7-director board is
+ * Photos supplied for all except the Deputy CEO. (The pre-2025 7-director board is
  * superseded by this team.)
  */
 export interface Leader {
@@ -20,7 +20,7 @@ export const LEADERS: Leader[] = [
   },
   {
     name: 'Mr. Lalith Adikari',
-    role: 'Chief Executive Officer',
+    role: 'Chief Executive Officer / Director',
     qualifications: 'I.Eng, MIIESL, MECSL',
     photo: 'adikari-v3',
     statement:
@@ -28,7 +28,7 @@ export const LEADERS: Leader[] = [
   },
   {
     name: 'Mr. Nalin Gilbert',
-    role: 'Chief Operating Officer',
+    role: 'Deputy Chief Executive Officer',
     qualifications: 'B.Sc. Eng, C.Eng MIE(SL), MSc Int.PE(SL), MBA',
     photo: 'gilbert-v3',
     statement:

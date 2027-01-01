@@ -64,8 +64,8 @@ export const SECTORS: Sector[] = [
   },
   {
     slug: 'highways-bridges',
-    name: 'Highways & Bridges',
-    shortName: 'Highways',
+    name: 'Roads & Bridges',
+    shortName: 'Roads',
     icon: 'milestone',
     grade: 'CIDA C3',
     count: '8 projects',
@@ -86,9 +86,9 @@ export const SECTORS: Sector[] = [
       'Joint-venture delivery with national contractors',
     ],
     hasPhotos: false,
-    metaTitle: 'Highway & Bridge Construction',
+    metaTitle: 'Road & Bridge Construction',
     metaDescription:
-      'Highway & bridge construction in Sri Lanka — Outer Circular Highway viaducts, RDA/KFAED bridges, provincial roads. CIDA C3 graded.',
+      'Road & bridge construction in Sri Lanka — Outer Circular Highway viaducts, RDA/KFAED bridges, provincial roads. CIDA C3 graded.',
   },
   {
     slug: 'power-energy',
@@ -124,7 +124,7 @@ export const SECTORS: Sector[] = [
     shortName: 'Buildings',
     icon: 'building',
     grade: 'CIDA C1',
-    count: '24 projects',
+    count: '25 projects',
     tagline: 'Landmark, hospitality, institutional & aviation.',
     intro:
       'Our fastest-growing sector and a showcase of finish quality — luxury Maldivian resorts (Alila, Ritz-Carlton, OZO), the R. Premadasa International Cricket Stadium, the Galadari ballroom, Ladies’ College, Cargills’ distribution and retail developments, and BIA airport lounges. Individual contracts reach Rs 800 million.',

@@ -11,7 +11,7 @@ export const SITE = {
   founded: 2007,
   positioning: 'Uplifting the comforts of the nation by enhancing its infrastructure.',
   description:
-    "Sri Lanka's infrastructure construction studio — water, highways & bridges, power, buildings and aviation. CIDA C1. 65+ projects since 2007.",
+    "Sri Lanka's infrastructure construction studio — water, roads & bridges, power, buildings and aviation. CIDA C1. 65+ projects since 2007.",
   parent: {
     name: 'Sanken Construction (Pvt) Ltd',
     url: 'https://www.sankenconstruction.com',
@@ -21,21 +21,28 @@ export const SITE = {
 export const CONTACT = {
   company: 'Vonlan Constructions (Pvt) Ltd',
   address: 'No 45B, Ambatale, Mulleriyawa New Town, Sri Lanka',
-  coordinates: { lat: 6.9271, lng: 79.9312 },
+  coordinates: { lat: 6.9371165, lng: 79.9460138 },
+  /** Google Maps listing "Vonlan Constructions Private Limited". */
+  googleMapsCid: '1210513319628538567',
   phones: [
-    '+94 (011) 24 14 142',
-    '+94 (011) 24 18 018',
+    '+94 (011) 24 19 885',
+    '+94 (011) 24 19 586',
     '+94 (011) 57 45 703',
     '+94 (011) 52 35 591',
   ],
-  fax: '+94 (011) 24 14 198',
+  fax: '+94 (011) 24 19 585',
   email: 'vonlan@vonlan.lk',
+  /** Shown when a form could not be sent. */
+  supportEmail: 'info@vonlan.lk',
   companyRegistration: 'PV60442',
   vatRegistration: '114604429 7000',
 } as const;
 
 /** Where job applications from the careers form are sent. */
 export const CAREERS_EMAIL = 'hr@vonlan.lk';
+
+/** Dialable link for a number written like "+94 (011) 24 19 885" (the 0 is dropped after +94). */
+export const telHref = (phone: string) => `tel:${phone.replace('(0', '').replace(/[^+\d]/g, '')}`;
 
 export const DIVISIONS = [
   { division: 'Contracts & Marketing', emailUser: 'contracts', emailDomain: 'vonlan.lk' },
@@ -69,7 +76,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Careers', href: '/careers' },
 ];
 
-/** Headline stats — verified to 2025 (founded 2007 → 18 years; 65+ across registers). */
+/** Headline stats — verified to 2025 (founded 2007 → 20 years, per Vonlan; 65+ across registers). */
 export interface Stat {
   value: number;
   suffix: string;
@@ -78,9 +85,9 @@ export interface Stat {
   isText?: boolean;
 }
 export const STATS: Stat[] = [
-  { value: 18, suffix: '+', label: 'Years delivering', sub: 'Since 2007' },
+  { value: 20, suffix: '', label: 'Years delivering', sub: 'Since 2007' },
   { value: 70, suffix: '+', label: 'Projects executed', sub: 'Across 6 sectors' },
-  { value: 6, suffix: '', label: 'Infrastructure sectors', sub: 'Water to aviation' },
+  { value: 6, suffix: '', label: 'Sectors', sub: 'Water to aviation' },
   { value: 0, suffix: 'C1', label: 'CIDA grading', sub: 'Water & Buildings', isText: true },
 ];
 
@@ -144,5 +151,5 @@ export const META_DESCRIPTIONS: Record<MetaPage, string> = {
   projects: "Vonlan's portfolio — 65+ infrastructure projects across water, highways, power, buildings and aviation, in Sri Lanka and the Maldives. Filter by sector and status.",
   credentials: 'Vonlan credentials — CIDA C1 (Water & Buildings), C3 (Roads & Bridges), and the National Award for Construction Performance 2015.',
   careers: 'Build your career at Vonlan Constructions — engineers, QS, project managers and site teams delivering major infrastructure across Sri Lanka.',
-  contact: 'Contact Vonlan Constructions — No 45B, Ambatale, Mulleriyawa New Town. +94 (011) 24 14 142 · vonlan@vonlan.lk.',
+  contact: 'Contact Vonlan Constructions — No 45B, Ambatale, Mulleriyawa New Town. +94 (011) 24 19 885 · vonlan@vonlan.lk.',
 };

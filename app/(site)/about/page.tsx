@@ -66,7 +66,7 @@ export default function AboutPage() {
                 <div>
                   <div className="text-sm font-bold leading-tight">Vonlan Constructions</div>
                   <div className="mt-0.5 text-xs uppercase tracking-wider text-white/60">
-                    Established 2007 · 18+ years
+                    Established 2007 · 20 years
                   </div>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export default function AboutPage() {
             ))}
           </div>
 
-          {/* CEO / COO statements */}
+          {/* CEO / Deputy CEO statements */}
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {statements.map((l) => (
               <Reveal key={l.name} className="rounded-3xl border border-brand-stone bg-brand-offwhite p-8">
