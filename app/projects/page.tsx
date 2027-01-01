@@ -66,7 +66,7 @@ export default function ProjectsPage() {
             description="Every figure below is taken from our project records — contract values in Sri Lankan Rupees, across four delivery sectors."
           />
           <div className="mt-10">
-            <BlueprintStats projects={total} valueBn={PORTFOLIO_VALUE / 1e9} sectors={6} years={18} bars={bars} />
+            <BlueprintStats projects={total} valueBn={PORTFOLIO_VALUE / 1e9} sectors={6} years={20} bars={bars} />
           </div>
         </div>
       </section>

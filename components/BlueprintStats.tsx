@@ -91,7 +91,7 @@ export default function BlueprintStats({
     { node: <Counter value={projects} run={run} suffix="+" />, label: 'Projects executed' },
     { node: <Counter value={valueBn} run={run} decimals={1} prefix="Rs " suffix=" Bn" />, label: 'Contract value' },
     { node: <Counter value={sectors} run={run} />, label: 'Sectors served' },
-    { node: <Counter value={years} run={run} suffix="+" />, label: 'Years delivering' },
+    { node: <Counter value={years} run={run} />, label: 'Years delivering' },
   ];
 
   return (

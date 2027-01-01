@@ -4,7 +4,7 @@ import PageHeader from '@/components/PageHeader';
 import SectionHeading from '@/components/SectionHeading';
 import ContactForm from '@/components/ContactForm';
 import DivisionContacts from '@/components/DivisionContacts';
-import { CONTACT, META_DESCRIPTIONS, SITE } from '@/lib/data/site';
+import { CONTACT, META_DESCRIPTIONS, SITE, telHref } from '@/lib/data/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: { title: `Contact · ${SITE.shortName}`, description: META_DESCRIPTIONS.contact, url: `${SITE.url}/contact` },
 };
 
-const mapSrc = `https://www.google.com/maps?q=${CONTACT.coordinates.lat},${CONTACT.coordinates.lng}&z=15&output=embed`;
+const mapSrc = `https://www.google.com/maps?cid=${CONTACT.googleMapsCid}&z=16&output=embed`;
 
 export default function ContactPage() {
   return (
@@ -34,7 +34,7 @@ export default function ContactPage() {
               <Detail icon={MapPin} label="Address">{CONTACT.address}</Detail>
               <Detail icon={Phone} label="Telephone">
                 {CONTACT.phones.map((p) => (
-                  <a key={p} href={`tel:${p.replace(/[^+\d]/g, '')}`} className="block hover:text-brand-greenDark">
+                  <a key={p} href={telHref(p)} className="block hover:text-brand-greenDark">
                     {p}
                   </a>
                 ))}

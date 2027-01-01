@@ -13,7 +13,7 @@ import { SITE } from '@/lib/data/site';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Vonlan’s capabilities across six infrastructure sectors — water supply, highways & bridges, power & energy, buildings, irrigation, and seaports & airports. CIDA C1 graded.',
+    'Vonlan’s capabilities across six infrastructure sectors — water supply, roads & bridges, power & energy, buildings, irrigation, and seaports & airports. CIDA C1 graded.',
   alternates: { canonical: '/services' },
   openGraph: { title: `Services · ${SITE.shortName}`, url: `${SITE.url}/services` },
 };
@@ -48,7 +48,7 @@ export default function ServicesIndexPage() {
             description="Seventy-plus projects across six sectors — measured and mapped."
           />
           <div className="mt-10">
-            <BlueprintStats projects={PROJECTS.length} valueBn={PORTFOLIO_VALUE / 1e9} sectors={6} years={18} bars={bars} />
+            <BlueprintStats projects={PROJECTS.length} valueBn={PORTFOLIO_VALUE / 1e9} sectors={6} years={20} bars={bars} />
           </div>
         </div>
       </section>

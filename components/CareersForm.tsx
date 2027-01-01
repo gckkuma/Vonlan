@@ -7,7 +7,6 @@ import { useState } from 'react';
 import type React from 'react';
 import { Send, CheckCircle2, Loader2, Upload } from 'lucide-react';
 import { Field, Honeypot, honeypotValue, inputClass, SendError } from './FormBits';
-import { CAREERS_EMAIL } from '@/lib/data/site';
 import { careersSchema, CV_TYPES, cvExtension, MAX_CV_BYTES, wordCount } from '@/lib/forms';
 import { ROLE_OPTIONS } from '@/lib/data/careers';
 
@@ -152,7 +151,7 @@ export default function CareersForm() {
       </div>
 
       <Honeypot />
-      {failed && <SendError email={CAREERS_EMAIL} />}
+      {failed && <SendError />}
 
       <button type="submit" disabled={isSubmitting} className="btn-green mt-6 w-full sm:w-auto">
         {isSubmitting ? (

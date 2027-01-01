@@ -1,5 +1,18 @@
 [
  {
+  "slug": "proposed-sutherland-estate-hotel",
+  "name": "Proposed Sutherland Estate Hotel",
+  "client": "Sutherland Holdings (Pvt) Ltd, No. 327, Union Place",
+  "valueLKR": 1235000000.0,
+  "value": "Rs 1.24 Bn",
+  "year": "2026",
+  "status": "Completed",
+  "sector": "buildings",
+  "overseas": false,
+  "capacity": "",
+  "description": ""
+ },
+ {
   "slug": "supply-laying-of-hdpe-di-pipes-fittings-specials-and-valves",
   "name": "Supply & Laying of HDPE/DI Pipes, Fittings Specials and Valves for Pumping Mains Medirigiriya Water Supply Scheme Phase III",
   "client": "National Water Supply & Drainage Board, Galle Road, Ratmalana",

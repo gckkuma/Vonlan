@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CONTACT } from '@/lib/data/site';
+import { CONTACT, telHref } from '@/lib/data/site';
 
 /** Shared field shell: label, required marker, error text. */
 export function Field({
@@ -58,12 +58,13 @@ export const honeypotValue = (form: EventTarget | null | undefined) =>
   form instanceof HTMLFormElement ? String(new FormData(form).get('website') ?? '') : '';
 
 /** Shown when a submission could not be emailed, with other ways to get in touch. */
-export function SendError({ email, dark }: { email: string; dark?: boolean }) {
+export function SendError({ dark }: { dark?: boolean }) {
+  const email = CONTACT.supportEmail;
   const phone = CONTACT.phones[0];
   return (
     <p role="alert" className={`mt-5 text-sm font-medium ${dark ? 'text-red-300' : 'text-red-600'}`}>
       Sorry, this could not be sent. Please try again, call{' '}
-      <a className="underline" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a> or email{' '}
+      <a className="underline" href={telHref(phone)}>{phone}</a> or email{' '}
       <a className="underline" href={`mailto:${email}`}>{email}</a>.
     </p>
   );

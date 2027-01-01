@@ -29,6 +29,7 @@ export const PROJECTS = raw as Project[];
 const IMAGE_RULES: { test: RegExp; files: string[] }[] = [
   // Authentic site photographs sourced from Vonlan's own project records (precise
   // slug matches first, so they take priority over the broader keyword rules below).
+  { test: /sutherland/, files: ['sutherland-estate'] },
   { test: /rehabilitation-and-extension-of-baddegama/, files: ['live-baddegama'] },
   { test: /construction-and-completion-of-head-works/, files: ['live-polonnaruwa-wsp'] },
   { test: /negombo-water-supply-and-optimization/, files: ['live-negombo-wtp'] },
@@ -53,7 +54,7 @@ const IMAGE_RULES: { test: RegExp; files: string[] }[] = [
   { test: /orunedwewa/, files: ['wp-orunedwewa'] },
   { test: /galpaya/, files: ['wp-galpaya'] },
   { test: /saddatissa/, files: ['kalmunai-wsp'] },
-  { test: /1000-cum-capacity-water-tower/, files: ['live-polonnaruwa-1000'] },
+  { test: /1000-cum-capacity-water-tower/, files: ['redcross-tower'] },
   { test: /280nun-hdpe/, files: ['live-kaduruwela-280'] },
   { test: /line-shifting/, files: ['live-pibidemu-lineshift'] },
   { test: /1500-cum-water-tower/, files: ['live-polonnaruwa-1500'] },
@@ -146,9 +147,13 @@ export function matchesQuery(p: Project, q: string): boolean {
   return query.split(/\s+/).every((term) => hay.includes(term));
 }
 
+/** Stays in the project list but is not picked for the Buildings service page, at Vonlan's request. */
+const NOT_HIGHLIGHTED = /cargills central distribution/i;
+
+/** Projects to highlight on a sector's service page, highest value first. */
 export function getProjectsBySector(sector: SectorSlug): Project[] {
   // Only photographed projects — placeholder cards are hidden until a photo exists.
-  return PROJECTS.filter((p) => p.sector === sector && hasImage(p)).sort(
+  return PROJECTS.filter((p) => p.sector === sector && hasImage(p) && !NOT_HIGHLIGHTED.test(p.name)).sort(
     (a, b) => (b.valueLKR ?? 0) - (a.valueLKR ?? 0),
   );
 }
@@ -187,6 +192,7 @@ const GALLERY_COUNTS = galleries as Record<string, number>;
 function galleryKey(p: Project): string | null {
   const n = p.name.toLowerCase();
   const c = p.client.toLowerCase();
+  if (/sutherland/.test(n)) return 'sutherland-estate';
   if (/alila/.test(n)) return 'alila';
   if (/bentota/.test(n)) return 'taj-bentota';
   if (/falhu/.test(n)) return 'island-03-maldives';

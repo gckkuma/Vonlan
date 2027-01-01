@@ -7,7 +7,6 @@ import { useState } from 'react';
 import type React from 'react';
 import { Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { Field, Honeypot, honeypotValue, inputClass, SendError } from './FormBits';
-import { CONTACT } from '@/lib/data/site';
 import { contactSchema, PROJECT_TYPES, wordCount } from '@/lib/forms';
 
 type FormValues = z.infer<typeof contactSchema>;
@@ -117,7 +116,7 @@ export default function ContactForm({ variant = 'light' }: { variant?: 'light' |
       </div>
 
       <Honeypot />
-      {failed && <SendError email={CONTACT.email} dark={dark} />}
+      {failed && <SendError dark={dark} />}
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
         <button type="submit" disabled={isSubmitting} className="btn-green w-full sm:w-auto">
